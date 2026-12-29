@@ -1,0 +1,17 @@
+{
+  "name": "cordee",
+  "version": "2.0.0",
+  "description": "Musique synchronisée et voix de groupe, hébergé sur Cloudflare",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
