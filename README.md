@@ -5,14 +5,11 @@ Hébergé sur Cloudflare Workers : aucun serveur ni PC à laisser allumé.
 
 ## Mise en ligne, sans rien installer
 
-Tout se fait dans le navigateur, avec deux comptes gratuits : GitHub (garde le code) et Cloudflare (fait tourner l'appli).
+1. GitHub : déposer les 5 fichiers à la racine d'un dépôt privé nommé `cordee`.
+2. Cloudflare : Workers & Pages, Create application, Import a repository, choisir `cordee`, commande `npx wrangler deploy`.
+3. Dans le Worker `cordee`, Settings, Variables and Secrets : ajouter un secret `CREATE_CODE` (12 caractères ou plus), demandé pour ouvrir un salon.
 
-1. **GitHub** : créer un dépôt privé nommé `cordee`, puis « uploading an existing file ». Décompresser le zip, ouvrir le dossier, tout sélectionner (Ctrl+A) et glisser dans la page. `package.json` doit apparaître à la racine du dépôt. Valider avec « Commit changes ».
-2. **Cloudflare** : Workers & Pages, Create application, Import a repository, choisir `cordee`. Garder le nom `cordee` et la commande `npx wrangler deploy`, puis lancer le déploiement.
-3. **Code de création** : dans le Worker `cordee`, Settings, Variables and Secrets, ajouter un secret `CREATE_CODE` avec un code de 12 caractères ou plus. Il sera demandé pour ouvrir un salon.
-4. Ouvrir l'adresse `https://cordee.….workers.dev` affichée sur la page du Worker.
-
-L'adresse est fixe. Remplacer un fichier dans GitHub redéploie l'appli toute seule ; les salons et morceaux sont conservés.
+Remplacer un fichier dans GitHub redéploie l'appli ; les salons et morceaux sont conservés.
 
 ## Voix en 4G/5G : relais TURN
 
@@ -50,7 +47,7 @@ Ce sont les touches lecture/pause, suivant et précédent : selon le modèle, il
 - L'écran reste allumé (noir) : prévoir la batterie, surtout par grand froid.
 - Si le casque se déconnecte, la musique s'arrête sur ce téléphone au lieu de passer sur le haut-parleur. Toucher l'écran pour la relancer.
 - iPhone : le navigateur interdit de baisser le volume, la musique est donc coupée brièvement quand quelqu'un parle.
-- 10 personnes par salon.
+- 12 personnes par salon.
 - Offre gratuite Cloudflare : 5 Go de morceaux au total et environ 28 heures de salon occupé par jour.
 - Un salon sans visite pendant 30 jours est supprimé avec ses morceaux (`KEEP_DAYS` dans `wrangler.jsonc`).
 
@@ -60,11 +57,8 @@ Ce sont les touches lecture/pause, suivant et précédent : selon le modèle, il
 - La voix est chiffrée de téléphone à téléphone (DTLS-SRTP).
 - N'ajouter que des morceaux que vous avez le droit de partager.
 
-## Organisation
+## Fichiers
 
-- `src/worker.js` : API, salons, horloge, file, stockage
-- `public/` : interface, synchronisation, micro, voix
+- `worker.js` : toute l'appli (serveur, interface, polices), fichier assemblé
 - `wrangler.jsonc` : configuration Cloudflare et limites
-
-Essai local : créer `.dev.vars` avec `CREATE_CODE=…`, puis `npm run dev`.
-Diagnostic : `cordee.info` dans la console du navigateur.
+- `package.json`, `package-lock.json` : outil de déploiement
